@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvexPro_ERP | Gestión de Inventarios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <div id="login-screen" class="min-h-screen flex items-center justify-center">
+        <div class="bg-white p-8 rounded-lg shadow-2xl w-full max-w-md">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-indigo-600">InvexPro_ERP</h1>
+                <p class="text-gray-500">Gestión de Inventario Empresarial</p>
+            </div>
+            
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Usuario</label>
+                    <input type="text" id="login-user" class="w-full p-2 border border-gray-300 rounded mt-1 focus:ring-indigo-500 focus:border-indigo-500" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Contraseña</label>
+                    <input type="password" id="login-pass" class="w-full p-2 border border-gray-300 rounded mt-1" required>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded hover:bg-indigo-700 transition">Iniciar Sesión</button>
+            </form>
+            <div class="mt-4 text-center">
+                <button id="btn-show-register" class="text-indigo-600 hover:underline text-sm">¿No tienes cuenta? Regístrate</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="register-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
+        <div class="bg-white p-8 rounded-lg w-full max-w-lg">
+            <h2 class="text-2xl font-bold mb-4">Crear Nuevo Usuario</h2>
+            <form id="register-form" class="grid grid-cols-2 gap-4">
+                <div class="col-span-2">
+                    <label class="text-xs font-bold uppercase">Nombre Completo</label>
+                    <input type="text" id="reg-name" class="w-full p-2 border rounded" required>
+                </div>
+                <div>
+                    <label class="text-xs font-bold uppercase">Celular</label>
+                    <input type="text" id="reg-phone" class="w-full p-2 border rounded" required>
+                </div>
+                <div>
+                    <label class="text-xs font-bold uppercase">Nombre de Usuario</label>
+                    <input type="text" id="reg-user" class="w-full p-2 border rounded" required>
+                </div>
+                <div>
+                    <label class="text-xs font-bold uppercase">Rol</label>
+                    <select id="reg-role" class="w-full p-2 border rounded">
+                        <option value="ADMIN">Administrador</option>
+                        <option value="EMPLOYEE">Empleado</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-xs font-bold uppercase">Contraseña</label>
+                    <input type="password" id="reg-pass" class="w-full p-2 border rounded" required>
+                </div>
+                <div class="col-span-1">
+                    <label class="text-xs font-bold uppercase">Confirmar Contraseña</label>
+                    <input type="password" id="reg-confirm" class="w-full p-2 border rounded" required>
+                </div>
+                <div class="col-span-2 flex gap-2 mt-4">
+                    <button type="submit" class="flex-1 bg-green-600 text-white py-2 rounded">Registrar</button>
+                    <button type="button" id="btn-hide-register" class="flex-1 bg-gray-400 text-white py-2 rounded">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="main-dashboard" class="hidden min-h-screen flex">
+        <aside class="w-64 bg-slate-900 text-white flex flex-col">
+            <div class="p-6 text-2xl font-bold border-b border-slate-700">InvexPro_ERP</div>
+            <nav class="flex-1 p-4 space-y-2">
+                <button onclick="viewController.show('inventory')" class="w-full text-left p-3 hover:bg-slate-800 rounded flex items-center gap-3">
+                    <i class="fas fa-boxes"></i> Inventario
+                </button>
+                <button id="nav-products" onclick="viewController.show('products')" class="w-full text-left p-3 hover:bg-slate-800 rounded flex items-center gap-3">
+                    <i class="fas fa-tags"></i> Catálogo Maestro
+                </button>
+                <button onclick="viewController.show('movements')" class="w-full text-left p-3 hover:bg-slate-800 rounded flex items-center gap-3">
+                    <i class="fas fa-exchange-alt"></i> Movimientos
+                </button>
+                <button id="nav-stats" onclick="viewController.show('stats')" class="w-full text-left p-3 hover:bg-slate-800 rounded flex items-center gap-3">
+                    <i class="fas fa-chart-line"></i> Estadísticas
+                </button>
+            </nav>
+            <div class="p-4 border-t border-slate-700">
+                <div id="user-info" class="mb-2 text-sm text-gray-400"></div>
+                <button id="btn-logout" class="w-full bg-red-600 py-2 rounded text-sm hover:bg-red-700 transition">Cerrar Sesión</button>
+            </div>
+        </aside>
+
+        <main class="flex-1 p-8 overflow-y-auto">
+            <header class="flex justify-between items-center mb-8">
+                <h2 id="view-title" class="text-3xl font-bold text-gray-800">Panel de Control</h2>
+                <div id="current-date" class="text-gray-500 font-medium"></div>
+            </header>
+
+            <section id="content-area">
+                </section>
+        </main>
+    </div>
+
+    <div id="action-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-md p-6" id="modal-container">
+            </div>
+    </div>
+
+    <script src="app.js" type="module"></script>
+</body>
+</html>
